@@ -116,7 +116,7 @@ body::before{content:'';position:fixed;inset:0;background-image:radial-gradient(
 
   <!-- Progreso central -->
   <div id="progress-wrap">
-    <div id="progress-txt">0 / 15 🍫</div>
+    <div id="progress-txt">0 / 10 🍫</div>
     <div id="progress-track"><div id="progress-fill"></div></div>
     <div class="hud-label">palabras</div>
   </div>
@@ -143,7 +143,7 @@ body::before{content:'';position:fixed;inset:0;background-image:radial-gradient(
   <div class="screen" id="start-screen">
     <div class="screen-logo">Chocolinas<br><span style="font-size:30px">Tipeo Veloz</span></div>
     <div class="screen-tagline">
-      ¡Tipeá <strong style="color:var(--amarillo-bright)">15 palabras</strong> para ganar!<br>
+      ¡Tipeá <strong style="color:var(--amarillo-bright)">10 palabras</strong> para ganar!<br>
       Las palabras caen cada vez más rápido 🍫<br>
       Perdés una 🍪 por cada palabra que toca el suelo<br>
       3 perdidas = <strong>Game Over</strong>
@@ -169,7 +169,7 @@ body::before{content:'';position:fixed;inset:0;background-image:radial-gradient(
       <div class="stat-box"><div class="stat-n" id="win-score">0</div><div class="stat-l">puntaje</div></div>
       <div class="stat-box"><div class="stat-n" id="win-record">0</div><div class="stat-l">récord</div></div>
     </div>
-    <div class="screen-tagline">¡Tipeaste las 15 palabras! 🍫🍪✨</div>
+    <div class="screen-tagline">¡Tipeaste las 10 palabras! 🍫🍪✨</div>
     <button class="btn-play green" id="winrestart-btn">¡DE NUEVO!</button>
   </div>
 </div>
@@ -230,7 +230,7 @@ function playWin(){
 const PALABRAS=[
   'chocolinas','galletita','bagley','chocolate','crocante','dulce','merienda','riquisimas',
   'chocotorta','dulcedeleche','quesocrema','postre','torta','amigos','receta',
-  'mate','leche','cafe','tarde','recreo','desayuno','infancia','familia','amigos','escuela','juntada',
+  'mate','leche','cafe','tarde','recreo','desayuno','infancia','familia','escuela','juntada',
   'sabor','aroma','crujiente','rico','intenso','cacao','vainilla','relleno','cremoso',
   'paquete','dulzura','mordida','antojo','golosina',
   'delicioso','irresistible','tradicional','argentino','original','autentico',
@@ -240,11 +240,11 @@ const PALABRAS=[
 // ── Constantes de diseño ───────────────────────────────────────
 // Queremos 15 palabras en ~55 seg → spawn cada ~3.5s
 // Velocidad: arena ~400px alto, queremos que tarden ~4s → px/s ≈ 100 → speed inicial 100
-const META = 15;
-const SPAWN_BASE = 3500;     // ms entre palabras al inicio
-const SPAWN_MIN  = 2200;     // ms entre palabras al final
-const SPEED_BASE = 90;       // px/s al inicio
-const SPEED_MAX  = 160;      // px/s al final (palabras 10-15)
+const META = 10;
+const SPAWN_BASE = 2600;
+const SPAWN_MIN  = 1600;
+const SPEED_BASE = 115;
+const SPEED_MAX  = 180;
 
 // ── Estado ─────────────────────────────────────────────────────
 const arena=document.getElementById('arena');
@@ -260,7 +260,7 @@ const ctx=canvas.getContext('2d');
 
 let words=[],score=0,lives=3,combo=0,record=0;
 let gameRunning=false,spawnTimer=null,loopFrame=null;
-let wordsHit=0,wordsSpawned=0;
+let wordsHit=0,wordsLost=0,wordsSpawned=0;
 let particles=[];
 
 function resize(){canvas.width=arena.offsetWidth;canvas.height=arena.offsetHeight;}
@@ -300,7 +300,7 @@ function startGame(){
   words.forEach(w=>w.el.remove());
   // remove win confetti pieces
   document.querySelectorAll('.win-piece').forEach(e=>e.remove());
-  words=[];score=0;lives=3;combo=0;particles=[];wordsHit=0;wordsSpawned=0;
+  words=[];score=0;lives=3;combo=0;particles=[];wordsHit=0;wordsLost=0;wordsSpawned=0;
   record=getRecord();
   updateUI();
   ['start-screen','gameover-screen','win-screen'].forEach(id=>document.getElementById(id).classList.add('hidden'));
@@ -313,18 +313,22 @@ function startGame(){
 // ── Spawn scheduling ───────────────────────────────────────────
 // Speed and interval ramp linearly with wordsSpawned (0→META)
 function currentSpeed(){
-  const t=Math.min(1,wordsSpawned/META);
+  const t=Math.min(1,(wordsHit+wordsLost)/META);
   return SPEED_BASE+(SPEED_MAX-SPEED_BASE)*t;
 }
 function currentInterval(){
-  const t=Math.min(1,wordsSpawned/META);
+  const t=Math.min(1,(wordsHit+wordsLost)/META);
   return SPAWN_BASE-(SPAWN_BASE-SPAWN_MIN)*t;
 }
 
 function scheduleNextSpawn(){
-  if(!gameRunning||wordsSpawned>=META)return;
+  if(!gameRunning)return;
+  // Seguimos spawneando mientras el jugador no haya acertado las META palabras
+  // y queden "vidas útiles" de palabras por lanzar
+  if(wordsHit>=META)return;
   const delay=wordsSpawned===0?300:currentInterval()+(Math.random()*300-150);
   spawnTimer=setTimeout(()=>{
+    if(!gameRunning||wordsHit>=META)return;
     spawnWord();
     scheduleNextSpawn();
   },delay);
@@ -370,6 +374,7 @@ function gameLoop(){
     w.el.classList.remove('active');
     w.el.classList.add('land');
     setTimeout(()=>w.el.remove(),350);
+    wordsLost++;
     loseLife();
   });
   loopFrame=requestAnimationFrame(gameLoop);
@@ -392,7 +397,7 @@ function updateUI(){
   // progreso
   const pct=Math.min(100,Math.round((wordsHit/META)*100));
   progressFill.style.width=pct+'%';
-  progressTxt.textContent=`${wordsHit} / ${META} 🍫`;
+  progressTxt.textContent=`${wordsHit} / 10 🍫`;
 }
 
 function endGame(won){
