@@ -7,245 +7,96 @@
 <link href="https://fonts.googleapis.com/css2?family=Fredoka+One&family=Nunito:wght@400;700;900&display=swap" rel="stylesheet">
 <style>
 *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
-
 :root{
-  --morado:#6B21A8;
-  --morado-dark:#4C1472;
-  --morado-mid:#7C3AED;
-  --morado-light:#A855F7;
-  --amarillo:#FBBF24;
-  --amarillo-bright:#FFD700;
-  --marron:#3D1C02;
-  --crema:#FFF8E7;
-  --error:#EF4444;
-  --success:#22C55E;
-  --font-title:'Fredoka One',cursive;
-  --font-body:'Nunito',sans-serif;
+  --morado:#6B21A8;--morado-dark:#4C1472;--morado-mid:#7C3AED;--morado-light:#A855F7;
+  --amarillo:#FBBF24;--amarillo-bright:#FFD700;--marron:#3D1C02;--crema:#FFF8E7;
+  --font-title:'Fredoka One',cursive;--font-body:'Nunito',sans-serif;
 }
-
 html,body{height:100%;overflow:hidden}
-
-body{
-  background:var(--morado-dark);
-  font-family:var(--font-body);
-  color:var(--crema);
-  display:flex;
-  flex-direction:column;
-  position:relative;
-}
-
-/* background pattern - lunares */
-body::before{
-  content:'';
-  position:fixed;inset:0;
-  background-image:radial-gradient(circle,rgba(255,215,0,0.08) 2px,transparent 2px);
-  background-size:40px 40px;
-  pointer-events:none;
-  z-index:0;
-}
-
-/* confetti decorativo */
-.confetti-bg{
-  position:fixed;inset:0;pointer-events:none;z-index:1;overflow:hidden;
-}
-.dot{
-  position:absolute;border-radius:50%;opacity:0.6;
-  animation:floatDot linear infinite;
-}
-
-@keyframes floatDot{
-  0%{transform:translateY(100vh) rotate(0deg);opacity:0.6}
-  100%{transform:translateY(-60px) rotate(360deg);opacity:0}
-}
+body{background:var(--morado-dark);font-family:var(--font-body);color:var(--crema);display:flex;flex-direction:column;position:relative;}
+body::before{content:'';position:fixed;inset:0;background-image:radial-gradient(circle,rgba(255,215,0,0.08) 2px,transparent 2px);background-size:40px 40px;pointer-events:none;z-index:0;}
+.confetti-bg{position:fixed;inset:0;pointer-events:none;z-index:1;overflow:hidden;}
+.dot{position:absolute;border-radius:50%;opacity:0.6;animation:floatDot linear infinite;}
+@keyframes floatDot{0%{transform:translateY(100vh) rotate(0deg);opacity:0.6}100%{transform:translateY(-60px) rotate(360deg);opacity:0}}
 
 /* HUD */
-#hud{
-  position:relative;z-index:10;
-  display:flex;align-items:center;justify-content:space-between;
-  padding:10px 20px;
-  background:var(--morado-dark);
-  border-bottom:3px solid var(--amarillo);
-  flex-shrink:0;gap:12px;
-}
-
-.logo-text{
-  font-family:var(--font-title);
-  font-size:26px;
-  color:var(--amarillo-bright);
-  text-shadow:3px 3px 0 var(--marron), 0 0 20px rgba(255,215,0,0.4);
-  letter-spacing:1px;
-  line-height:1;
-}
-.logo-sub{font-size:10px;color:rgba(255,248,231,0.6);letter-spacing:2px;text-align:center;font-weight:700;text-transform:uppercase;}
-
-.hud-pill{
-  background:rgba(0,0,0,0.3);
-  border:2px solid var(--amarillo);
-  border-radius:50px;
-  padding:5px 16px;
-  display:flex;flex-direction:column;align-items:center;min-width:70px;
-}
+#hud{position:relative;z-index:10;display:flex;align-items:center;justify-content:space-between;padding:8px 16px;background:var(--morado-dark);border-bottom:3px solid var(--amarillo);flex-shrink:0;gap:10px;}
+.logo-text{font-family:var(--font-title);font-size:24px;color:var(--amarillo-bright);text-shadow:3px 3px 0 var(--marron),0 0 20px rgba(255,215,0,0.4);letter-spacing:1px;line-height:1;}
+.logo-sub{font-size:9px;color:rgba(255,248,231,0.6);letter-spacing:2px;text-align:center;font-weight:700;text-transform:uppercase;}
+.hud-pill{background:rgba(0,0,0,0.3);border:2px solid var(--amarillo);border-radius:50px;padding:4px 14px;display:flex;flex-direction:column;align-items:center;min-width:64px;}
 .hud-label{font-size:9px;color:rgba(255,248,231,0.6);letter-spacing:0.15em;text-transform:uppercase;font-weight:700}
-.hud-val{font-family:var(--font-title);font-size:26px;line-height:1;color:var(--amarillo-bright);}
-.hud-val.red{color:#FF6B6B;}
-
-#lives-row{display:flex;gap:6px;align-items:center;}
-.life{font-size:20px;transition:all 0.3s;filter:drop-shadow(0 0 4px rgba(255,215,0,0.5));}
+.hud-val{font-family:var(--font-title);font-size:24px;line-height:1;color:var(--amarillo-bright);}
+#lives-row{display:flex;gap:5px;align-items:center;}
+.life{font-size:18px;transition:all 0.3s;filter:drop-shadow(0 0 4px rgba(255,215,0,0.5));}
 .life.lost{filter:grayscale(1) opacity(0.3);}
 
-/* speed bar */
-.speed-wrap{display:flex;flex-direction:column;align-items:center;gap:4px;}
-.speed-track{width:70px;height:6px;background:rgba(0,0,0,0.4);border-radius:3px;border:1px solid rgba(255,215,0,0.3);overflow:hidden;}
-#speed-fill{height:100%;width:8%;background:var(--amarillo);border-radius:3px;transition:width 0.5s,background 0.5s;}
+/* progreso palabras */
+#progress-wrap{display:flex;flex-direction:column;align-items:center;gap:3px;}
+#progress-track{width:90px;height:8px;background:rgba(0,0,0,0.4);border-radius:4px;border:1px solid rgba(255,215,0,0.4);overflow:hidden;}
+#progress-fill{height:100%;width:0%;background:linear-gradient(90deg,var(--amarillo),#FF6B6B);border-radius:4px;transition:width 0.3s;}
+#progress-txt{font-family:var(--font-title);font-size:13px;color:var(--amarillo-bright);}
 
 /* arena */
 #arena{flex:1;position:relative;overflow:hidden;z-index:5;}
+#floor{position:absolute;bottom:0;left:0;right:0;height:4px;background:linear-gradient(90deg,transparent,var(--amarillo),var(--morado-light),var(--amarillo),transparent);opacity:0.7;}
 
-/* floor */
-#floor{
-  position:absolute;bottom:0;left:0;right:0;height:4px;
-  background:linear-gradient(90deg,transparent,var(--amarillo),var(--morado-light),var(--amarillo),transparent);
-  opacity:0.7;
-}
-
-/* falling words */
+/* words */
 .word-el{
-  position:absolute;
-  font-family:var(--font-title);
-  font-size:17px;
-  color:var(--crema);
-  background:var(--morado);
-  border:2.5px solid rgba(255,215,0,0.35);
-  border-radius:50px;
-  padding:5px 14px;
-  white-space:nowrap;
-  cursor:default;
+  position:absolute;font-family:var(--font-title);font-size:16px;color:var(--crema);
+  background:var(--morado);border:2.5px solid rgba(255,215,0,0.35);border-radius:50px;
+  padding:4px 13px;white-space:nowrap;cursor:default;
   transition:border-color 0.1s,background 0.1s,box-shadow 0.1s;
-  will-change:transform;
-  text-shadow:1px 1px 0 rgba(0,0,0,0.4);
+  will-change:transform;text-shadow:1px 1px 0 rgba(0,0,0,0.4);
 }
-.word-el.active{
-  background:var(--morado-mid);
-  border-color:var(--amarillo-bright);
-  box-shadow:0 0 16px rgba(255,215,0,0.5), inset 0 0 8px rgba(255,215,0,0.1);
-  color:#fff;
-}
+.word-el.active{background:var(--morado-mid);border-color:var(--amarillo-bright);box-shadow:0 0 16px rgba(255,215,0,0.5),inset 0 0 8px rgba(255,215,0,0.1);color:#fff;}
 .word-el .typed{color:var(--amarillo-bright);}
-
 .word-el.pop{animation:popAnim 0.28s forwards;}
-@keyframes popAnim{
-  0%{transform:scale(1);opacity:1}
-  40%{transform:scale(1.5);opacity:0.9;filter:brightness(2)}
-  100%{transform:scale(0);opacity:0}
-}
+@keyframes popAnim{0%{transform:scale(1);opacity:1}40%{transform:scale(1.5);opacity:0.9;filter:brightness(2)}100%{transform:scale(0);opacity:0}}
 .word-el.land{animation:landAnim 0.35s forwards;}
-@keyframes landAnim{
-  0%,100%{transform:translateX(0)}
-  20%{transform:translateX(-8px) rotate(-2deg)}
-  60%{transform:translateX(8px) rotate(2deg)}
-}
+@keyframes landAnim{0%,100%{transform:translateX(0)}20%{transform:translateX(-8px) rotate(-2deg)}60%{transform:translateX(8px) rotate(2deg)}}
 
-/* flash overlay */
-#flash{
-  position:absolute;inset:0;pointer-events:none;opacity:0;z-index:20;
-  transition:opacity 0.15s;
-}
+#flash{position:absolute;inset:0;pointer-events:none;opacity:0;z-index:20;transition:opacity 0.15s;}
 #flash.red-flash{background:rgba(239,68,68,0.25);opacity:1;}
 #flash.green-flash{background:rgba(34,197,94,0.12);opacity:1;}
-
-/* canvas partículas */
 #particles{position:absolute;inset:0;pointer-events:none;z-index:15;}
+.cookie-burst{position:absolute;font-size:22px;pointer-events:none;z-index:16;animation:cookieFly 0.6s forwards;}
+@keyframes cookieFly{0%{transform:scale(1) translateY(0);opacity:1}100%{transform:scale(0.3) translateY(-60px);opacity:0}}
 
-/* galletita emoji que explota */
-.cookie-burst{
-  position:absolute;font-size:22px;pointer-events:none;z-index:16;
-  animation:cookieFly 0.6s forwards;
-}
-@keyframes cookieFly{
-  0%{transform:scale(1) translateY(0);opacity:1}
-  100%{transform:scale(0.3) translateY(-60px);opacity:0}
-}
-
-/* input bar */
-#input-bar{
-  position:relative;z-index:10;
-  display:flex;align-items:center;gap:12px;
-  padding:10px 20px;
-  background:var(--morado-dark);
-  border-top:3px solid var(--amarillo);
-  flex-shrink:0;
-}
-#input-bar label{
-  font-family:var(--font-title);font-size:18px;color:var(--amarillo);
-}
-#input{
-  flex:1;background:rgba(0,0,0,0.35);
-  border:2px solid rgba(255,215,0,0.4);
-  border-radius:50px;padding:8px 18px;
-  outline:none;
-  font-family:var(--font-title);font-size:18px;color:#fff;
-  caret-color:var(--amarillo-bright);
-  transition:border-color 0.15s,box-shadow 0.15s;
-}
+/* input */
+#input-bar{position:relative;z-index:10;display:flex;align-items:center;gap:12px;padding:9px 16px;background:var(--morado-dark);border-top:3px solid var(--amarillo);flex-shrink:0;}
+#input-bar label{font-family:var(--font-title);font-size:18px;color:var(--amarillo);}
+#input{flex:1;background:rgba(0,0,0,0.35);border:2px solid rgba(255,215,0,0.4);border-radius:50px;padding:7px 18px;outline:none;font-family:var(--font-title);font-size:18px;color:#fff;caret-color:var(--amarillo-bright);transition:border-color 0.15s,box-shadow 0.15s;}
 #input:focus{border-color:var(--amarillo-bright);box-shadow:0 0 12px rgba(255,215,0,0.35);}
 #input::placeholder{color:rgba(255,248,231,0.3);}
-#input.shake{animation:inputShake 0.25s;}
-@keyframes inputShake{0%,100%{transform:translateX(0)}25%{transform:translateX(-5px)}75%{transform:translateX(5px)}}
-
-.combo-txt{
-  font-family:var(--font-title);font-size:15px;color:var(--amarillo-bright);
-  min-width:80px;text-align:right;
-  text-shadow:1px 1px 0 var(--marron);
-}
+.combo-txt{font-family:var(--font-title);font-size:14px;color:var(--amarillo-bright);min-width:80px;text-align:right;text-shadow:1px 1px 0 var(--marron);}
 
 /* screens */
-.screen{
-  position:absolute;inset:0;z-index:50;
-  display:flex;flex-direction:column;align-items:center;justify-content:center;gap:16px;
-  background:rgba(76,20,114,0.94);
-  backdrop-filter:blur(6px);
-}
-.screen-logo{
-  font-family:var(--font-title);font-size:52px;
-  color:var(--amarillo-bright);
-  text-shadow:4px 4px 0 var(--marron),0 0 40px rgba(255,215,0,0.6);
-  text-align:center;line-height:1.1;
-}
-.screen-logo.small{font-size:38px;}
-.screen-tagline{
-  font-size:14px;color:rgba(255,248,231,0.75);
-  letter-spacing:0.08em;text-align:center;line-height:2;font-weight:700;
-}
-.stat-row{display:flex;gap:24px;}
-.stat-box{
-  background:rgba(0,0,0,0.3);border:2px solid var(--amarillo);
-  border-radius:16px;padding:12px 20px;text-align:center;min-width:90px;
-}
-.stat-n{font-family:var(--font-title);font-size:34px;color:var(--amarillo-bright);}
+.screen{position:absolute;inset:0;z-index:50;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:16px;background:rgba(76,20,114,0.94);backdrop-filter:blur(6px);}
+.screen-logo{font-family:var(--font-title);font-size:50px;color:var(--amarillo-bright);text-shadow:4px 4px 0 var(--marron),0 0 40px rgba(255,215,0,0.6);text-align:center;line-height:1.1;}
+.screen-logo.win{color:#22C55E;text-shadow:4px 4px 0 #14532d,0 0 40px rgba(34,197,94,0.6);}
+.screen-logo.small{font-size:36px;}
+.screen-tagline{font-size:13px;color:rgba(255,248,231,0.75);letter-spacing:0.08em;text-align:center;line-height:2;font-weight:700;}
+.stat-row{display:flex;gap:20px;}
+.stat-box{background:rgba(0,0,0,0.3);border:2px solid var(--amarillo);border-radius:16px;padding:10px 18px;text-align:center;min-width:80px;}
+.stat-n{font-family:var(--font-title);font-size:32px;color:var(--amarillo-bright);}
 .stat-l{font-size:10px;color:rgba(255,248,231,0.6);text-transform:uppercase;letter-spacing:0.12em;font-weight:700;}
-.btn-play{
-  background:var(--amarillo-bright);
-  border:none;border-radius:50px;padding:12px 44px;
-  font-family:var(--font-title);font-size:22px;
-  color:var(--marron);cursor:pointer;
-  box-shadow:0 4px 0 #B8860B,0 0 20px rgba(255,215,0,0.4);
-  transition:transform 0.1s,box-shadow 0.1s;
-}
+.btn-play{background:var(--amarillo-bright);border:none;border-radius:50px;padding:11px 42px;font-family:var(--font-title);font-size:21px;color:var(--marron);cursor:pointer;box-shadow:0 4px 0 #B8860B,0 0 20px rgba(255,215,0,0.4);transition:transform 0.1s,box-shadow 0.1s;}
 .btn-play:hover{transform:translateY(-2px);box-shadow:0 6px 0 #B8860B,0 0 28px rgba(255,215,0,0.5);}
 .btn-play:active{transform:translateY(2px);box-shadow:0 2px 0 #B8860B;}
+.btn-play.green{background:#22C55E;box-shadow:0 4px 0 #15803d,0 0 20px rgba(34,197,94,0.4);}
+.btn-play.green:hover{box-shadow:0 6px 0 #15803d,0 0 28px rgba(34,197,94,0.5);}
 .hidden{display:none!important;}
 
-/* floating +pts */
-.pts-float{
-  position:absolute;pointer-events:none;z-index:17;
-  font-family:var(--font-title);color:var(--amarillo-bright);
-  text-shadow:1px 1px 0 var(--marron);
-  animation:ptsUp 0.7s forwards;
-}
-@keyframes ptsUp{
-  0%{opacity:1;transform:translateY(0) scale(1)}
-  100%{opacity:0;transform:translateY(-55px) scale(0.8)}
-}
+.pts-float{position:absolute;pointer-events:none;z-index:17;font-family:var(--font-title);color:var(--amarillo-bright);text-shadow:1px 1px 0 var(--marron);animation:ptsUp 0.7s forwards;}
+@keyframes ptsUp{0%{opacity:1;transform:translateY(0) scale(1)}100%{opacity:0;transform:translateY(-55px) scale(0.8)}}
+
+/* win confetti rain */
+.win-piece{position:absolute;top:-20px;border-radius:2px;animation:winFall linear forwards;}
+@keyframes winFall{0%{transform:translateY(0) rotate(0deg);opacity:1}100%{transform:translateY(110vh) rotate(720deg);opacity:0.3}}
+
+/* urgency pulse en las últimas 3 palabras */
+@keyframes urgencyPulse{0%,100%{box-shadow:0 0 8px rgba(255,60,60,0.4)}50%{box-shadow:0 0 22px rgba(255,60,60,0.9)}}
+.word-el.urgent{border-color:#FF6B6B!important;animation:urgencyPulse 0.5s infinite;}
 </style>
 </head>
 <body>
@@ -261,13 +112,16 @@ body::before{
   <div style="text-align:center">
     <div class="logo-text">Chocolinas</div>
     <div class="logo-sub">tipeo veloz</div>
-    <div class="speed-wrap" style="margin-top:4px;">
-      <div class="speed-track"><div id="speed-fill"></div></div>
-      <div class="hud-label">velocidad</div>
-    </div>
   </div>
 
-  <div style="display:flex;flex-direction:column;align-items:center;gap:8px;">
+  <!-- Progreso central -->
+  <div id="progress-wrap">
+    <div id="progress-txt">0 / 15 🍫</div>
+    <div id="progress-track"><div id="progress-fill"></div></div>
+    <div class="hud-label">palabras</div>
+  </div>
+
+  <div style="display:flex;flex-direction:column;align-items:center;gap:6px;">
     <div class="hud-pill">
       <div class="hud-label">Récord</div>
       <div class="hud-val" id="record">0</div>
@@ -287,10 +141,11 @@ body::before{
 
   <!-- Start -->
   <div class="screen" id="start-screen">
-    <div class="screen-logo">Chocolinas<br><span style="font-size:32px">Tipeo Veloz</span></div>
+    <div class="screen-logo">Chocolinas<br><span style="font-size:30px">Tipeo Veloz</span></div>
     <div class="screen-tagline">
-      ¡Tipeá las palabras antes de que toquen el suelo!<br>
-      Perdés una 🍪 por cada palabra que se escapa<br>
+      ¡Tipeá <strong style="color:var(--amarillo-bright)">15 palabras</strong> para ganar!<br>
+      Las palabras caen cada vez más rápido 🍫<br>
+      Perdés una 🍪 por cada palabra que toca el suelo<br>
       3 perdidas = <strong>Game Over</strong>
     </div>
     <button class="btn-play" id="start-btn">¡JUGAR!</button>
@@ -298,15 +153,24 @@ body::before{
 
   <!-- Game Over -->
   <div class="screen hidden" id="gameover-screen">
-    <div class="screen-logo small" style="color:#FF6B6B;text-shadow:3px 3px 0 #7f1d1d;">
-      ¡Se acabaron<br>las galletitas!
-    </div>
+    <div class="screen-logo small" style="color:#FF6B6B;text-shadow:3px 3px 0 #7f1d1d;">¡Se acabaron<br>las galletitas!</div>
     <div class="stat-row">
+      <div class="stat-box"><div class="stat-n" id="go-palabras">0</div><div class="stat-l">palabras</div></div>
       <div class="stat-box"><div class="stat-n" id="go-score">0</div><div class="stat-l">puntaje</div></div>
-      <div class="stat-box"><div class="stat-n" id="go-record">0</div><div class="stat-l">récord</div></div>
     </div>
     <div class="screen-tagline" id="go-msg"></div>
     <button class="btn-play" id="restart-btn">¡OTRA VEZ!</button>
+  </div>
+
+  <!-- Win! -->
+  <div class="screen hidden" id="win-screen">
+    <div class="screen-logo win">¡GANASTE!<br><span style="font-size:34px">🏆 ¡Sos un crack! 🏆</span></div>
+    <div class="stat-row">
+      <div class="stat-box"><div class="stat-n" id="win-score">0</div><div class="stat-l">puntaje</div></div>
+      <div class="stat-box"><div class="stat-n" id="win-record">0</div><div class="stat-l">récord</div></div>
+    </div>
+    <div class="screen-tagline">¡Tipeaste las 15 palabras! 🍫🍪✨</div>
+    <button class="btn-play green" id="winrestart-btn">¡DE NUEVO!</button>
   </div>
 </div>
 
@@ -317,66 +181,70 @@ body::before{
 </div>
 
 <script>
-// ── Audio (Web Audio API) ──────────────────────────────────────
-const AC = new (window.AudioContext || window.webkitAudioContext)();
+// ── Audio ──────────────────────────────────────────────────────
+const AC=new(window.AudioContext||window.webkitAudioContext)();
+function resumeAC(){if(AC.state==='suspended')AC.resume();}
 
 function playSuccess(){
   const t=AC.currentTime;
   [0,0.08,0.16].forEach((d,i)=>{
     const o=AC.createOscillator(),g=AC.createGain();
     o.connect(g);g.connect(AC.destination);
-    o.type='sine';
-    o.frequency.setValueAtTime([523,659,784][i],t+d);
-    g.gain.setValueAtTime(0.18,t+d);
-    g.gain.exponentialRampToValueAtTime(0.001,t+d+0.22);
+    o.type='sine';o.frequency.setValueAtTime([523,659,784][i],t+d);
+    g.gain.setValueAtTime(0.18,t+d);g.gain.exponentialRampToValueAtTime(0.001,t+d+0.22);
     o.start(t+d);o.stop(t+d+0.25);
   });
 }
-
 function playError(){
   const t=AC.currentTime;
   const o=AC.createOscillator(),g=AC.createGain();
   o.connect(g);g.connect(AC.destination);
-  o.type='sawtooth';
-  o.frequency.setValueAtTime(180,t);
-  o.frequency.linearRampToValueAtTime(100,t+0.18);
-  g.gain.setValueAtTime(0.2,t);
-  g.gain.exponentialRampToValueAtTime(0.001,t+0.22);
+  o.type='sawtooth';o.frequency.setValueAtTime(180,t);o.frequency.linearRampToValueAtTime(100,t+0.18);
+  g.gain.setValueAtTime(0.2,t);g.gain.exponentialRampToValueAtTime(0.001,t+0.22);
   o.start(t);o.stop(t+0.25);
 }
-
 function playCombo(){
   const t=AC.currentTime;
   [0,0.07,0.14,0.21].forEach((d,i)=>{
     const o=AC.createOscillator(),g=AC.createGain();
     o.connect(g);g.connect(AC.destination);
-    o.type='triangle';
-    o.frequency.setValueAtTime([523,659,784,1047][i],t+d);
-    g.gain.setValueAtTime(0.15,t+d);
-    g.gain.exponentialRampToValueAtTime(0.001,t+d+0.18);
+    o.type='triangle';o.frequency.setValueAtTime([523,659,784,1047][i],t+d);
+    g.gain.setValueAtTime(0.15,t+d);g.gain.exponentialRampToValueAtTime(0.001,t+d+0.18);
     o.start(t+d);o.stop(t+d+0.2);
   });
 }
+function playWin(){
+  // fanfare ascendente
+  const t=AC.currentTime;
+  const notes=[523,659,784,1047,1319,1047,784,1047,1319];
+  notes.forEach((freq,i)=>{
+    const o=AC.createOscillator(),g=AC.createGain();
+    o.connect(g);g.connect(AC.destination);
+    o.type='triangle';o.frequency.setValueAtTime(freq,t+i*0.1);
+    g.gain.setValueAtTime(0.22,t+i*0.1);g.gain.exponentialRampToValueAtTime(0.001,t+i*0.1+0.25);
+    o.start(t+i*0.1);o.stop(t+i*0.1+0.3);
+  });
+}
 
-// ── Resume AudioContext on first interaction ──────────────────
-function resumeAC(){if(AC.state==='suspended')AC.resume();}
-
-// ── Palabras temáticas ─────────────────────────────────────────
+// ── Palabras ───────────────────────────────────────────────────
 const PALABRAS=[
-  // Chocolinas y la marca
-  'chocolinas','galletita','bagley','chocolate','crocante','dulce','merienda','amigos',
-  // chocotorta y repostería
-  'chocotorta','dulcedeleche','quesocrema','postre','torta','merienda','receta','galletitas','infancia','rico',
-  // momento del día / contexto
-  'mate','leche','cafe','te','tarde','recreo','desayuno','infancia','familia','amigos','escuela','juntada',
-  // sabores y texturas
-  'sabor','aroma','crujiente','rico','intenso','dulzon','cacao','vainilla','sabroso','compartir',
-  // palabras del universo snack
-  'snack','paquete','momentos','bocado','mordida','antojo','hambre','golosina',
-  // más largas
-  'incomparable','delicioso','irresistible','tradicional','argentino','original','autentico','emblemático',
-  'chocolatada','tradicion','niñez','amor','risas',
+  'chocolinas','galletita','bagley','chocolate','crocante','dulce','merienda','riquisimas',
+  'chocotorta','dulcedeleche','quesocrema','postre','torta','amigos','receta',
+  'mate','leche','cafe','tarde','recreo','desayuno','infancia','familia','amigos','escuela','juntada',
+  'sabor','aroma','crujiente','rico','intenso','cacao','vainilla','relleno','cremoso',
+  'paquete','dulzura','mordida','antojo','golosina',
+  'delicioso','irresistible','tradicional','argentino','original','autentico',
+  'chocolatada','tradicion','chocolina',
 ];
+
+// ── Constantes de diseño ───────────────────────────────────────
+// Queremos 15 palabras en ~55 seg → spawn cada ~3.5s
+// Velocidad: arena ~400px alto, queremos que tarden ~4s → px/s ≈ 100 → speed inicial 100
+const META = 15;
+const SPAWN_BASE = 3500;     // ms entre palabras al inicio
+const SPAWN_MIN  = 2200;     // ms entre palabras al final
+const SPEED_BASE = 90;       // px/s al inicio
+const SPEED_MAX  = 160;      // px/s al final (palabras 10-15)
 
 // ── Estado ─────────────────────────────────────────────────────
 const arena=document.getElementById('arena');
@@ -384,65 +252,82 @@ const inputEl=document.getElementById('input');
 const scoreEl=document.getElementById('score');
 const recordEl=document.getElementById('record');
 const comboTxt=document.getElementById('combo-txt');
-const speedFill=document.getElementById('speed-fill');
+const progressFill=document.getElementById('progress-fill');
+const progressTxt=document.getElementById('progress-txt');
 const flash=document.getElementById('flash');
 const canvas=document.getElementById('particles');
 const ctx=canvas.getContext('2d');
 
 let words=[],score=0,lives=3,combo=0,record=0;
-let gameRunning=false,spawnTimer=null,loopFrame=null,diffTimer=null;
-let baseSpeed=42,spawnInterval=1800,particles=[];
+let gameRunning=false,spawnTimer=null,loopFrame=null;
+let wordsHit=0,wordsSpawned=0;
+let particles=[];
 
 function resize(){canvas.width=arena.offsetWidth;canvas.height=arena.offsetHeight;}
 resize();window.addEventListener('resize',resize);
 
-function getRecord(){return parseInt(localStorage.getItem('chocoRecord')||'0');}
-function saveRecord(v){localStorage.setItem('chocoRecord',v);}
+function getRecord(){return parseInt(localStorage.getItem('chocoRecord2')||'0');}
+function saveRecord(v){localStorage.setItem('chocoRecord2',v);}
 
-// ── Confetti background ────────────────────────────────────────
+// ── Confetti ───────────────────────────────────────────────────
 function makeConfetti(){
   const bg=document.getElementById('confettiBg');
   const colors=['#FBBF24','#A855F7','#EC4899','#34D399','#60A5FA','#F87171'];
   for(let i=0;i<18;i++){
-    const d=document.createElement('div');
-    d.className='dot';
+    const d=document.createElement('div');d.className='dot';
     const size=4+Math.random()*8;
-    d.style.cssText=`width:${size}px;height:${size}px;left:${Math.random()*100}%;
-      background:${colors[Math.floor(Math.random()*colors.length)]};
-      animation-duration:${5+Math.random()*8}s;
-      animation-delay:${Math.random()*6}s;bottom:-20px;`;
+    d.style.cssText=`width:${size}px;height:${size}px;left:${Math.random()*100}%;background:${colors[Math.floor(Math.random()*colors.length)]};animation-duration:${5+Math.random()*8}s;animation-delay:${Math.random()*6}s;bottom:-20px;`;
     bg.appendChild(d);
   }
 }
 makeConfetti();
 
+// ── Win confetti rain ──────────────────────────────────────────
+function winConfetti(){
+  const colors=['#FFD700','#22C55E','#A855F7','#EC4899','#60A5FA','#FFF8E7'];
+  for(let i=0;i<60;i++){
+    const el=document.createElement('div');
+    el.className='win-piece';
+    const w=6+Math.random()*10,h=8+Math.random()*12;
+    el.style.cssText=`width:${w}px;height:${h}px;left:${Math.random()*100}%;background:${colors[Math.floor(Math.random()*colors.length)]};animation-duration:${1.5+Math.random()*2}s;animation-delay:${Math.random()*1.5}s;`;
+    document.getElementById('win-screen').appendChild(el);
+  }
+}
+
 // ── Game lifecycle ─────────────────────────────────────────────
 function startGame(){
   resumeAC();
   words.forEach(w=>w.el.remove());
-  words=[];score=0;lives=3;combo=0;particles=[];
-  baseSpeed=42;spawnInterval=1800;
+  // remove win confetti pieces
+  document.querySelectorAll('.win-piece').forEach(e=>e.remove());
+  words=[];score=0;lives=3;combo=0;particles=[];wordsHit=0;wordsSpawned=0;
   record=getRecord();
   updateUI();
-  document.getElementById('start-screen').classList.add('hidden');
-  document.getElementById('gameover-screen').classList.add('hidden');
+  ['start-screen','gameover-screen','win-screen'].forEach(id=>document.getElementById(id).classList.add('hidden'));
   inputEl.disabled=false;inputEl.value='';inputEl.focus();
   gameRunning=true;
-  scheduleSpawn();
-  diffTimer=setInterval(rampDifficulty,4500);
+  scheduleNextSpawn();
   requestAnimationFrame(gameLoop);
 }
 
-function scheduleSpawn(){
-  if(!gameRunning)return;
-  spawnWord();
-  spawnTimer=setTimeout(scheduleSpawn,spawnInterval+(Math.random()*400-200));
+// ── Spawn scheduling ───────────────────────────────────────────
+// Speed and interval ramp linearly with wordsSpawned (0→META)
+function currentSpeed(){
+  const t=Math.min(1,wordsSpawned/META);
+  return SPEED_BASE+(SPEED_MAX-SPEED_BASE)*t;
+}
+function currentInterval(){
+  const t=Math.min(1,wordsSpawned/META);
+  return SPAWN_BASE-(SPAWN_BASE-SPAWN_MIN)*t;
 }
 
-function rampDifficulty(){
-  if(baseSpeed>10)baseSpeed=Math.max(10,baseSpeed-2.5);
-  if(spawnInterval>700)spawnInterval=Math.max(700,spawnInterval-130);
-  updateSpeedBar();
+function scheduleNextSpawn(){
+  if(!gameRunning||wordsSpawned>=META)return;
+  const delay=wordsSpawned===0?300:currentInterval()+(Math.random()*300-150);
+  spawnTimer=setTimeout(()=>{
+    spawnWord();
+    scheduleNextSpawn();
+  },delay);
 }
 
 function spawnWord(){
@@ -455,8 +340,18 @@ function spawnWord(){
   const maxX=Math.max(20,arena.offsetWidth-el.offsetWidth-20);
   const x=20+Math.random()*maxX;
   el.style.left=x+'px';el.style.top='-50px';
-  const jitter=(Math.random()-0.5)*10;
-  words.push({text,el,y:-50,x,speed:baseSpeed+jitter,typed:0,active:false});
+  const spd=currentSpeed()+(Math.random()-0.5)*15;
+  words.push({text,el,y:-50,x,speed:spd,typed:0,active:false});
+  wordsSpawned++;
+  updateUrgency();
+}
+
+function updateUrgency(){
+  // últimas 3 palabras del total parpadean en rojo
+  words.forEach(w=>{
+    const isLast=(META-wordsHit)<=3;
+    w.el.classList.toggle('urgent',isLast&&!w.active);
+  });
 }
 
 // ── Main loop ──────────────────────────────────────────────────
@@ -468,7 +363,7 @@ function gameLoop(){
   words.forEach(w=>{
     w.y+=w.speed/60;
     w.el.style.top=w.y+'px';
-    if(w.y>floorY){toRemove.push(w);}
+    if(w.y>floorY)toRemove.push(w);
   });
   toRemove.forEach(w=>{
     words=words.filter(x=>x!==w);
@@ -480,14 +375,13 @@ function gameLoop(){
   loopFrame=requestAnimationFrame(gameLoop);
 }
 
-// ── Lives ──────────────────────────────────────────────────────
+// ── Lives / win / lose ─────────────────────────────────────────
 function loseLife(){
   lives=Math.max(0,lives-1);
   combo=0;comboTxt.textContent='';
-  playError();
-  doFlash('red-flash');
+  playError();doFlash('red-flash');
   updateUI();
-  if(lives===0)endGame();
+  if(lives===0)endGame(false);
 }
 
 function updateUI(){
@@ -495,24 +389,29 @@ function updateUI(){
   if(score>record){record=score;saveRecord(record);}
   recordEl.textContent=record;
   for(let i=0;i<3;i++)document.getElementById('life'+i).classList.toggle('lost',i>=lives);
-  updateSpeedBar();
+  // progreso
+  const pct=Math.min(100,Math.round((wordsHit/META)*100));
+  progressFill.style.width=pct+'%';
+  progressTxt.textContent=`${wordsHit} / ${META} 🍫`;
 }
 
-function updateSpeedBar(){
-  const pct=Math.min(100,((42-baseSpeed)/32)*100+8);
-  speedFill.style.width=pct+'%';
-  speedFill.style.background=pct>70?'#FF6B6B':pct>40?'#FBBF24':'#22C55E';
-}
-
-function endGame(){
+function endGame(won){
   gameRunning=false;
-  clearTimeout(spawnTimer);clearInterval(diffTimer);cancelAnimationFrame(loopFrame);
+  clearTimeout(spawnTimer);cancelAnimationFrame(loopFrame);
   inputEl.disabled=true;
-  document.getElementById('go-score').textContent=score;
-  document.getElementById('go-record').textContent=getRecord();
-  const msgs=['¡Necesitás más práctica! 🍪','¡Buen intento! ¡Otra vuelta! 🍫','¡Sos un crack del teclado! 🏆'];
-  document.getElementById('go-msg').textContent=score>=120?msgs[2]:score>=50?msgs[1]:msgs[0];
-  document.getElementById('gameover-screen').classList.remove('hidden');
+  if(won){
+    playWin();
+    document.getElementById('win-score').textContent=score;
+    document.getElementById('win-record').textContent=getRecord();
+    document.getElementById('win-screen').classList.remove('hidden');
+    winConfetti();
+  } else {
+    document.getElementById('go-palabras').textContent=wordsHit;
+    document.getElementById('go-score').textContent=score;
+    const msgs=['¡Necesitás más práctica! 🍪','¡Casi! Intentalo de nuevo 🍫','¡Tan cerca! ¡Dale otra vez! 💪'];
+    document.getElementById('go-msg').textContent=wordsHit>=10?msgs[2]:wordsHit>=5?msgs[1]:msgs[0];
+    document.getElementById('gameover-screen').classList.remove('hidden');
+  }
 }
 
 // ── Input ──────────────────────────────────────────────────────
@@ -520,22 +419,19 @@ inputEl.addEventListener('input',()=>{
   resumeAC();
   const val=inputEl.value.trim().toLowerCase();
   if(!val){clearActive();return;}
-
   let best=null;
   for(const w of words){
     if(w.text.startsWith(val)){
       if(!best||val.length/w.text.length>val.length/best.text.length)best=w;
     }
   }
-
   clearActive();
   if(best){
     best.active=true;best.typed=val.length;renderWord(best);
     if(val===best.text){
-      // ¡Destruida!
       combo++;
       const pts=best.text.length*(1+Math.floor(combo/3));
-      score+=pts;
+      score+=pts;wordsHit++;
       if(combo>=3)playCombo();else playSuccess();
       doFlash('green-flash');
       showPts(best.x+40,best.y,'+'+pts);
@@ -547,70 +443,50 @@ inputEl.addEventListener('input',()=>{
       words=words.filter(w=>w!==best);
       inputEl.value='';
       updateUI();
+      updateUrgency();
+      if(wordsHit>=META)endGame(true);
     }
   } else {
-    // sin match — pequeño feedback visual pero no sonido (solo si hay algo tipeado)
     combo=0;comboTxt.textContent='';
   }
 });
 
-function clearActive(){
-  words.forEach(w=>{if(w.active){w.active=false;w.typed=0;renderWord(w);}});
-}
-
+function clearActive(){words.forEach(w=>{if(w.active){w.active=false;w.typed=0;renderWord(w);}});}
 function renderWord(w){
   if(w.active&&w.typed>0){
     const t=w.text.slice(0,w.typed),r=w.text.slice(w.typed);
     w.el.innerHTML=`<span class="typed">${t}</span>${r}`;
     w.el.classList.add('active');
   }else{
-    w.el.textContent=w.text;
-    w.el.classList.remove('active');
+    w.el.textContent=w.text;w.el.classList.remove('active');
   }
 }
 
-// ── Flash overlay ──────────────────────────────────────────────
-function doFlash(cls){
-  flash.className=cls;
-  setTimeout(()=>{flash.className='';},180);
-}
+function doFlash(cls){flash.className=cls;setTimeout(()=>{flash.className='';},180);}
 
-// ── +pts floating ─────────────────────────────────────────────
 function showPts(x,y,txt){
-  const el=document.createElement('div');
-  el.className='pts-float';el.textContent=txt;
-  el.style.left=x+'px';el.style.top=y+'px';
-  el.style.fontSize=(txt.length>4?'16px':'20px');
-  arena.appendChild(el);
-  setTimeout(()=>el.remove(),700);
+  const el=document.createElement('div');el.className='pts-float';el.textContent=txt;
+  el.style.left=x+'px';el.style.top=y+'px';el.style.fontSize=(txt.length>4?'16px':'20px');
+  arena.appendChild(el);setTimeout(()=>el.remove(),700);
 }
 
-// ── Cookie burst emoji ─────────────────────────────────────────
 function cookiePop(x,y){
-  const emojis=['🍪','🍫','✨','⭐'];
-  emojis.forEach((e,i)=>{
-    const el=document.createElement('div');
-    el.className='cookie-burst';el.textContent=e;
-    const angle=(Math.PI*2*i)/emojis.length;
-    const r=30+Math.random()*20;
-    el.style.left=(x+Math.cos(angle)*r-10)+'px';
-    el.style.top=(y+Math.sin(angle)*r-10)+'px';
+  ['🍪','🍫','✨','⭐'].forEach((e,i)=>{
+    const el=document.createElement('div');el.className='cookie-burst';el.textContent=e;
+    const angle=(Math.PI*2*i)/4;const r=30+Math.random()*20;
+    el.style.left=(x+Math.cos(angle)*r-10)+'px';el.style.top=(y+Math.sin(angle)*r-10)+'px';
     el.style.animationDelay=(i*0.04)+'s';
-    arena.appendChild(el);
-    setTimeout(()=>el.remove(),700);
+    arena.appendChild(el);setTimeout(()=>el.remove(),700);
   });
 }
 
-// ── Canvas particles ───────────────────────────────────────────
 function burst(x,y){
   const cols=['#FBBF24','#FFD700','#FFF8E7','#A855F7','#EC4899'];
   for(let i=0;i<18;i++){
-    const a=(Math.PI*2*i)/18+(Math.random()-0.5)*0.5;
-    const sp=3+Math.random()*4;
+    const a=(Math.PI*2*i)/18+(Math.random()-0.5)*0.5;const sp=3+Math.random()*4;
     particles.push({x,y,vx:Math.cos(a)*sp,vy:Math.sin(a)*sp,life:1,col:cols[Math.floor(Math.random()*cols.length)],r:2+Math.random()*3});
   }
 }
-
 function drawParticles(){
   ctx.clearRect(0,0,canvas.width,canvas.height);
   particles=particles.filter(p=>p.life>0);
@@ -622,14 +498,10 @@ function drawParticles(){
   ctx.globalAlpha=1;
 }
 
-// ── Buttons ────────────────────────────────────────────────────
 document.getElementById('start-btn').onclick=startGame;
 document.getElementById('restart-btn').onclick=startGame;
-document.addEventListener('keydown',e=>{
-  if(e.key==='Enter'&&!gameRunning)startGame();
-});
-
-// init record display
+document.getElementById('winrestart-btn').onclick=startGame;
+document.addEventListener('keydown',e=>{if(e.key==='Enter'&&!gameRunning)startGame();});
 recordEl.textContent=getRecord();
 </script>
 </body>
