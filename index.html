@@ -169,7 +169,7 @@ body::before{content:'';position:fixed;inset:0;background-image:radial-gradient(
       <div class="stat-box"><div class="stat-n" id="win-score">0</div><div class="stat-l">puntaje</div></div>
       <div class="stat-box"><div class="stat-n" id="win-record">0</div><div class="stat-l">récord</div></div>
     </div>
-    <div class="screen-tagline">¡Tipeaste las 10 palabras! 🍫🍪✨</div>
+    <div class="screen-tagline">¡Tipeaste las 15 palabras! 🍫🍪✨</div>
     <button class="btn-play green" id="winrestart-btn">¡DE NUEVO!</button>
   </div>
 </div>
@@ -231,9 +231,9 @@ const PALABRAS=[
   'chocolinas','galletita','bagley','chocolate','crocante','dulce','merienda','riquisimas',
   'chocotorta','dulcedeleche','quesocrema','postre','torta','amigos','receta',
   'mate','leche','cafe','tarde','recreo','desayuno','infancia','familia','escuela','juntada',
-  'sabor','aroma','crujiente','rico','intenso','cacao','vainilla',
+  'sabor','aroma','crujiente','rico','intenso','cacao','vainilla','relleno','cremoso',
   'paquete','dulzura','mordida','antojo','golosina',
-  'delicioso','irresistible','tradicional','argentino','original',
+  'delicioso','irresistible','tradicional','argentino','original','autentico',
   'chocolatada','tradicion','chocolina',
 ];
 
@@ -261,6 +261,7 @@ const ctx=canvas.getContext('2d');
 let words=[],score=0,lives=3,combo=0,record=0;
 let gameRunning=false,spawnTimer=null,loopFrame=null;
 let wordsHit=0,wordsLost=0,wordsSpawned=0;
+let spawnQueue=[];
 let particles=[];
 
 function resize(){canvas.width=arena.offsetWidth;canvas.height=arena.offsetHeight;}
@@ -301,6 +302,9 @@ function startGame(){
   // remove win confetti pieces
   document.querySelectorAll('.win-piece').forEach(e=>e.remove());
   words=[];score=0;lives=3;combo=0;particles=[];wordsHit=0;wordsLost=0;wordsSpawned=0;
+  // Armar cola: chocolinas primero, luego 9 palabras únicas al azar
+  const rest=PALABRAS.filter(p=>p!=='chocolinas').sort(()=>Math.random()-0.5).slice(0,9);
+  spawnQueue=['chocolinas',...rest];
   record=getRecord();
   updateUI();
   ['start-screen','gameover-screen','win-screen'].forEach(id=>document.getElementById(id).classList.add('hidden'));
@@ -325,19 +329,18 @@ function scheduleNextSpawn(){
   if(!gameRunning)return;
   // Seguimos spawneando mientras el jugador no haya acertado las META palabras
   // y queden "vidas útiles" de palabras por lanzar
-  if(wordsHit>=META)return;
+  if(wordsHit>=META||spawnQueue.length===0)return;
   const delay=wordsSpawned===0?300:currentInterval()+(Math.random()*300-150);
   spawnTimer=setTimeout(()=>{
-    if(!gameRunning||wordsHit>=META)return;
+    if(!gameRunning||wordsHit>=META||spawnQueue.length===0)return;
     spawnWord();
     scheduleNextSpawn();
   },delay);
 }
 
 function spawnWord(){
-  if(!gameRunning)return;
-  const pool=PALABRAS.filter(p=>!words.find(w=>w.text===p));
-  const text=pool[Math.floor(Math.random()*pool.length)];
+  if(!gameRunning||spawnQueue.length===0)return;
+  const text=spawnQueue.shift();
   const el=document.createElement('div');
   el.className='word-el';el.textContent=text;
   arena.appendChild(el);
@@ -375,6 +378,8 @@ function gameLoop(){
     w.el.classList.add('land');
     setTimeout(()=>w.el.remove(),350);
     wordsLost++;
+    // Re-encolar la palabra perdida para que pueda volver a aparecer
+    spawnQueue.push(w.text);
     loseLife();
   });
   loopFrame=requestAnimationFrame(gameLoop);
