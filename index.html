@@ -391,7 +391,10 @@ function loseLife(){
   combo=0;comboTxt.textContent='';
   playError();doFlash('red-flash');
   updateUI();
-  if(lives===0)endGame(false);
+  if(lives===0){endGame(false);return;}
+  // Reactivar el scheduler por si estaba parado (cola tenía palabras re-encoladas)
+  clearTimeout(spawnTimer);
+  scheduleNextSpawn();
 }
 
 function updateUI(){
